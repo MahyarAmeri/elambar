@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>اطلاعات کاربران</title>
+    <link rel="stylesheet" href="{% static 'css/amar.css' %}">
+</head>
+<body>
+<div class="box1">
+    <div class="box4">
+        <form method="post">
+            {% csrf_token %}
+            <div class="box5">
+                <p class="text2">نوع کاربر</p>
+                {{ form.karbar }}
+
+            </div>
+            <div class="box5">
+                <p class="text2">استان (اختیاری)</p>
+                {{ form.ostan }}
+            </div>
+            <div class="box5">
+                <p class="text2">وضعیت فعال بودن</p>
+                {{ form.active }}
+
+            </div>
+            <div class="box5">
+                <p class="text2">ماشین راننده(در صورت راننده بودن)</p>
+                {{ form.mashines }}
+
+            </div>
+            <div class="box5">
+                <p class="text2">شماره تماس کاربر(اختیاری)</p>
+                {{ form.phone }}
+            </div>
+            <div class="box5">
+                <p class="text2">کد ملی کاربر(اختیاری)</p>
+                {{ form.meli_code }}
+            </div>
+            <div class="box6">
+                <button class="button1">
+                    جستجو
+                </button>
+            </div>
+
+        </form>
+
+
+    </div>
+    <div class="box7">
+        <p class="text2">{{ count }} کاربر یافت شد</p>
+        <div class="box10">
+            <div class="box9">
+                <p class="text3">نام و نام خانوادگی</p>
+            </div>
+            <div class="box9">
+                <p class="text3">شماره تماس</p>
+            </div>
+            <div class="box9">
+                <p class="text3">کد ملی</p>
+            </div>
+            <div class="box9">
+                <p class="text3">نوع کاربر</p>
+            </div>
+            <div class="box9">
+                <p class="text3">وضعیت فعالیت</p>
+            </div>
+        </div>
+        {% for p in profile %}
+            <div class="box8">
+              <a class="a1" href="{% url 'amar_app:user_data' pk=p.id %}">
+                  <div class="box9">
+                      <p class="text3">{{ p.user.first_name }} {{ p.user.last_name }}</p>
+                  </div>
+                  <div class="box9">
+                      <p class="text3">{{ p.phone }}</p>
+                  </div>
+                  <div class="box9">
+                      <p class="text3">{{ p.meli_code }}</p>
+                  </div>
+                  <div class="box9">
+                      <p class="text3">
+                          {% if p.motesadi %}
+                              متصدی
+                          {% else %}
+                              راننده
+                          {% endif %}
+                      </p>
+                  </div>
+                  <div class="box9">
+                      <p class="text3">
+                          {% if p.active %}
+                              فعال
+                          {% else %}
+                              غیر فعال
+                          {% endif %}
+                      </p>
+                  </div>
+              </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

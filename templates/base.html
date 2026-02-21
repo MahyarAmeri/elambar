@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+<header>
+    <div class="header1">
+        <nav>
+            <ul>
+                <li><a class="a-header2" href="{% url 'home_app:home' %}">خانه</a></li>
+                <li><a class="a-header2" href="{% url 'takhmin' %}">استعلام کرایه</a></li>
+                <li><a class="a-header2" href="#">درباره ما</a></li>
+                <li><a class="a-header2" href="{% url 'massage_app:massage' %}">چت با ادمین</a></li>
+            </ul>
+        </nav>
+        <div class="box-header1">
+        {% if user %}
+            <div class="box-header5">
+            <p class="text-header">{{ user.first_name }} {{ user.last_name }}</p>
+            </div>
+            <div class="box-header4">
+                <a class="a-header" href="{% url 'account_app:logout_user' %}">خروج از حساب</a>
+            </div>
+            {% else %}
+            <div class="box-header2">
+            <a class="a-header" href="{% url 'account_app:login_ranande' %}">ورود|ثبت نام رانندگان</a>
+            </div>
+            <div class="box-header3">
+            <a class="a-header" href="{% url 'account_app:login_motesadi' %}">ورود|ثبت نام متصدی ها</a>
+            </div>
+        {% endif %}
+        
+        </div>
+    </div>
+</header>
+{% block content %}
+{% endblock %}
+<footer>
+    <div class="footer1">
+        <div class="box-top-footer">
+            <div class="box-footer1">
+                <div class="box-footer13">
+                    <a class="a-footer1" href="{% url 'home_app:home' %}">خانه</a>
+                </div>
+                <div class="box-footer11">
+                    <a class="a-footer1" href="{% url 'home_app:home' %}">تماس با ما</a>
+                </div>
+                <div class="box-footer11">
+                    <a class="a-footer1" href="{% url 'takhmin' %}">استعلام کرایه</a>
+                </div>
+                <div class="box-footer12">
+                    <a class="a-footer1" href="{% url 'massage_app:massage' %}">چت با ادمین</a>
+                </div>
+            </div>
+            <div class="box-footer2">
+                
+            </div>
+        </div>
+        <div class="box-bottom-footer">
+            <div class="box-footer3">
+                <h4 class="text-footer1">اطلاعات تماس</h4>
+                <p class="text-footer2">تهران، تهرانپارس، شرکت اعلام بار</p>
+                <p class="text-footer2">02177777777</p>
+                <p class="text-footer2">09122222222</p>
+                <p class="text-footer2">09196666666</p>
+            </div>
+            <div class="box-footer3">
+                <h4 class="text-footer1">ساعت کاری</h4>
+                <p class="text-footer2">شرکت اعلام بار آنلاین 24 ساعته پاسخگو شما میباشد.</p>
+                <p class="text-footer2">شنبه تا چهارشنبه: 24 ساعته</p>
+                <p class="text-footer2">پنجشنبه: 8 الی 22</p>
+            </div>
+            <div class="box-footer3">
+                <img width="80%" height="90%" src="{% static 'img/enamad.jpg' %}">
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>اطلاعات کاربر</title>
+    <link rel="stylesheet" href="{% static 'css/data.css' %}">
+</head>
+<body>
+<div class="box1">
+    <div class="box2">
+        <div class="box3">
+            <p class="text1">نام : {{ profile.user.first_name }}</p>
+        </div>
+        <div class="box3">
+            <p class="text1">نام خانوادگی : {{ profile.user.last_name }}</p>
+        </div>
+        <div class="box3">
+            <p class="text1">شماره تماس : {{ profile.phone }}</p>
+
+        </div>
+        <div class="box3">
+            <p class="text1">کد ملی : {{ profile.meli_code }}</p>
+
+        </div>
+        <div class="box3">
+            <p class="text1">نام کاربری : {{ profile.user.username }}</p>
+
+        </div>
+        <div class="box3">
+            <p class="text1">نقش :
+            {% if profile.motesadi %}
+                متصدی
+            {% elif profile.ranande %}
+                راننده
+            {% else %}
+                مدیر
+            {% endif %}
+            </p>
+
+        </div>
+
+        <div class="box3">
+            <p class="text1">وضعیت فعالیت :
+            {% if profile.active %}
+                فعال
+            {% else %}
+                غیر فعال
+            {% endif %}
+            </p>
+
+        </div>
+        <div class="box3">
+            <p class="text1">ماشین : {{ profile.mashine }}</p>
+
+        </div>
+        <div class="box3">
+            <p class="text1">تاریخ ثبت نام : {{ profile.user.date_joined }}</p>
+
+        </div>
+        <div class="box3">
+            <p class="text1">آخرین بازدید : {{ profile.user.last_login }}</p>
+
+        </div>
+    {% if profile.active %}
+        <div class="box4">
+            <a class="a1" href="{% url 'amar_app:active_user' pk=profile.id %}">
+                <p class="text2">غیر فعال کردن کاربر</p>
+            </a>
+        </div>
+        {% else %}
+        <div class="box4">
+            <a class="a2" href="{% url 'amar_app:active_user' pk=profile.id %}">
+                <p class="text2">فعال کردن کاربر</p>
+            </a>
+        </div>
+    {% endif %}
+    <div class="box4">
+            <a class="a1" href="{% url 'account_app:delete_user' pk=profile.id %}">
+                <p class="text2">حذف کاربر</p>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

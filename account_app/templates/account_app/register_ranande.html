@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت نام رانندگان</title>
+    <style>
+
+    </style>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="box1">
+        <div class="box2">
+            <img src="{% static 'img/userimage2.png' %}" class="img1">
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.errors.username }}
+                <h1 class="text1">ثبت نام رانندگان</h1>
+                <div class="box3">
+                    {{ form.fname }}
+                </div>
+                <div class="box4">
+                    {{ form.lname }}
+                </div>
+                <div class="box4">
+                    {{ form.phone }}
+                </div>
+                <div class="box4">
+                    {{ form.meli_code }}
+                </div>
+                <div class="box7">
+                    {{ form.mashine.0 }}
+                    {{ form.mashine.1 }}
+                    {{ form.mashine.2 }}
+                    {{ form.mashine.3 }}
+
+                </div>
+                <div class="box5">
+                    <button type="submit" class="button1">ثبت نام</button>
+                </div>
+                {% if eror_phone  %}
+                    <p class="eror1"> فرمت شماره تماس صحیح نمی باشد</p>
+                {% endif %}
+                {% if eror_meli %}
+                    <p class="eror1">فرمت کد ملی صحیح نمی باشد</p>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}

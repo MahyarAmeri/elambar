@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>محاسبه تقریبی کرایه</title>
+    <style>
+
+    </style>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/takhmin.css' %}">
+</head>
+<body>
+    <div class="box1">
+        <div class="box2">
+            <img src="{% static 'img/userimage2.png' %}" class="img1">
+            <div class="box4">
+
+            <form method="post">
+                {% csrf_token %}
+                <h1 class="text1">تخمین کرایه</h1>
+                <div class="box3">
+                    <p class="text2">استان مبدا</p>
+                    {{ form.mabda }}
+
+                </div>
+                <div class="box3">
+                    <p class="text2">استان مقصد</p>
+                    {{ form.maghsad }}
+
+                </div>
+                <div class="box3">
+                    <p class="text2">نوع بارگیر</p>
+                    {{ form.mashine }}
+
+                </div>
+                <div class="box3">
+                    <p class="text2">محل بارگیری جاده خاکی دارد؟</p>
+                    {{ form.k_metr }}
+                </div>
+                <div class="box5">
+                    <button type="submit" class="button1">محاسبه قیمت</button>
+                </div>
+            </form>
+            </div>
+          <div class="box6">
+          <p class="text3">قیمت تقریبی : </p>
+            {% if hazine_kol %}
+                <p class="text3">{{ hazine_kol }} تومان</p>
+            {% endif %}
+          </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>اعلام بار جدید</title>
+    <style>
+
+    </style>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/elam_bar.css' %}">
+</head>
+<body>
+    <div class="box1">
+        <div class="box2">
+            <img src="{% static 'img/userimage2.png' %}" class="img1">
+
+            <form method="post">
+                {% csrf_token %}
+                <h1 class="text1">اعلام بار</h1>
+                <div class="box3">
+                    <p class="text4">مبدا:</p>
+                    <p class="text4">مقصد:</p>
+                    {{ form.mabda }}
+                    {{ form.maghsad }}
+                </div>
+{#                <div class="box4">#}
+{#                    {{ form.maghsad }}#}
+{#                </div>#}
+                <div class="box4">
+                    <p class="text4">جنس بار:</p>
+                    <p class="text4">وزن بار(تن):</p>
+                    {{ form.jens }}
+                    {{ form.vazn }}
+                </div>
+{#                <div class="box4">#}
+{#                    {{ form.vazn }}#}
+{#                </div>#}
+                <div class="box7">
+                    <p class="text5">ماشین های مورد نیاز:</p>
+                    {{ form.mashines.0 }}
+                    {{ form.mashines.1 }}
+                    {{ form.mashines.2 }}
+                    {{ form.mashines.3 }}
+                </div>
+                <div class="box4">
+                    <p class="text5">هزینه کرایه:</p>
+                    {{ form.hazine }}
+                </div>
+                <div class="box4">
+                    <p class="text5">توضیحات: (اختیاری)</p>
+                    {{ form.text }}
+                </div>
+                <div class="box5">
+                    <button type="submit" class="button1">ثبت بار</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}

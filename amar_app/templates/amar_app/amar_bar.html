@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>اطلاعات بار ها</title>
+    <link rel="stylesheet" href="{% static 'css/amar.css' %}">
+{#    <script>#}
+{#document.getElementById('id_min_hazine').addEventListener('keyup', function() {#}
+{#    // تابع فرمت‌دهی عدد به صورت سه رقم سه رقم#}
+{#    function formatNumber(num) {#}
+{#        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");#}
+{#    }#}
+{##}
+{#    var input = this;#}
+{#    input.value = formatNumber(input.value);#}
+{#});#}
+{#</script>#}
+</head>
+<body>
+<div class="box1">
+    <div class="box4">
+        <form method="post">
+            {% csrf_token %}
+            <div class="box5">
+                <p class="text2">استان مبدا(اختیاری)</p>
+                {{ form.mabda }}
+
+            </div>
+            <div class="box5">
+                <p class="text2">استان مقصد(اختیاری)</p>
+                {{ form.maghsad }}
+            </div>
+            <div class="box5">
+                <p class="text2">ماشین(اختیاری)</p>
+                {{ form.mashines }}
+
+            </div>
+            <div class="box5">
+                <p class="text2">حداکثر کرایه(اختیاری)</p>
+                {{ form.max_hazine }}
+
+            </div>
+            <div class="box5">
+                <p class="text2">حداقل کرایه(اختیاری)</p>
+                {{ form.min_hazine }}
+            </div>
+            <div class="box5">
+                <p class="text2">جنس بار(اختیاری)</p>
+                {{ form.jens }}
+            </div>
+            <div class="box6">
+                <button class="button1">
+                    جستجو
+                </button>
+            </div>
+
+        </form>
+
+
+    </div>
+    <div class="box7">
+        <p class="text2">{{ count }} بار یافت شد</p>
+        <div class="box10">
+            <div class="box9">
+                <p class="text3">مبدا</p>
+            </div>
+            <div class="box9">
+                <p class="text3">مقصد</p>
+            </div>
+            <div class="box9">
+                <p class="text3">کرایه</p>
+            </div>
+            <div class="box9">
+                <p class="text3">متصدی</p>
+            </div>
+            <div class="box9">
+                <p class="text3">شماره تماس</p>
+            </div>
+        </div>
+        {% for b in bar %}
+            <div class="box8">
+              <a class="a1" href="#">
+                  <div class="box9">
+                      <p class="text3">{{ b.mabda.name }}</p>
+                  </div>
+                  <div class="box9">
+                      <p class="text3">{{ b.maghsad.name }}</p>
+                  </div>
+                  <div class="box9">
+                      <p class="text3">{{ b.hazine }} تومان</p>
+                  </div>
+                  <div class="box9">
+                      <p class="text3">
+                          {{ b.motesadi.user.first_name }} {{ b.motesadi.user.last_name }}
+                      </p>
+                  </div>
+                  <div class="box9">
+                      <p class="text3">
+                          {{ b.motesadi.phone }}
+                      </p>
+                  </div>
+              </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

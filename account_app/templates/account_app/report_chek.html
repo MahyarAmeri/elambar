@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>بررسی گزارش ها</title>
+    <link rel="stylesheet" href="{% static 'css/report.css' %}"
+</head>
+<body>
+<div class="box1">
+    <div class="box6">
+        <p class="text2">تعداد گزارش های بررسی نشده: {{ count }}</p>
+    </div>
+    <div class="box7">
+        {% for report in reports %}
+            <div class="box8">
+                <div class="box9">
+                    <p class="text4">گزارش کننده: {{ report.reporter.user.username }}</p>
+                </div>
+                <div class="box9">
+                    <p class="text4">کاربر گزارش شده: {{ report.reported.user.username }}</p>
+                </div>
+                <div class="box10">
+                    <p class="text2">متن گزارش: {{ report.description }}</p>
+                </div>
+                <div class="box11">
+                    <p class="text4">مجموع گزارش ها: {{ report.reported.count_report }}</p>
+                </div>
+                {% if report.reported.active %}
+                <div class="box12">
+                    <a class="a1" href="{% url 'amar_app:active_user' pk=report.reported.id %}">محروم کردن</a>
+                </div>
+                {% else %}
+                    <div class="box12">
+                    <a class="a2" href="{% url 'amar_app:active_user' pk=report.reported.id %}">بخشیدن</a>
+                </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

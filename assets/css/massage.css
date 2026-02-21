@@ -1,0 +1,136 @@
+/*body{*/
+/*    direction: rtl;*/
+/*}*/
+/*.box1{*/
+/*    height: 80%;*/
+/*    overflow-y: scroll;*/
+/*    background-color: firebrick;*/
+/*}*/
+/*.box2{*/
+/*    height: 100%;*/
+/*    padding: 10px;*/
+/*    background-color: gold;*/
+/*}*/
+/*.box3{*/
+/*    position: absolute;*/
+/*    bottom: 0;*/
+/*    width: 100%;*/
+/*    background-color: green;*/
+/*}*/
+
+body{
+  width:100vw;
+  height:100vh;
+  background-color:#efefff;
+    direction: rtl;
+	position: absolute;
+	right: 0;
+}
+.msgcard {
+	box-shadow: 0 0px 25px rgba(0, 0, 0, .2);
+}
+
+.chat-log {
+	overflow: auto;
+	height: calc(90vh);
+}
+
+.chat-log_item {
+	background: #eaeaea;
+	padding: 10px;
+	margin: 0 auto 10px;
+	max-width: 95%;
+	min-width: 25%;
+	float: left;
+	font-size: 13px;
+	border-radius: 0 20px 20px 20px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+	clear: both;
+    direction: ltr;
+}
+
+.chat-log_item.chat-log_item-own {
+	float: right;
+	background: #D5F4E7;
+	text-align: right;
+	margin-right: 0.7rem;
+  border-radius: 20px 0 20px 20px;
+}
+
+.chat-form {
+	/*background: #DDDDDD;*/
+	background: red;
+	padding: 40px 0;
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+    /*direction: rtl;*/
+}
+
+.chat-log_author {
+	margin: 0 auto 0em;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.chat-log_time {
+	margin: 0 auto .5em;
+	direction: rtl;
+	font-size: 12px;
+	opacity: 0.5;
+}
+.box1{
+	width: 84%;
+	height: 100%;
+	float: right;
+}
+box2{
+	width: 15%;
+	height: 100%;
+
+}
+.box3{
+	background: darkred;
+	/*padding: 40px 0;*/
+	padding: 0.5%;
+	position: fixed;
+	z-index: 30;
+	top: 0;
+	width: 100%;
+}
+.input1{
+    width: 88%;
+    height: 50px;
+    direction: rtl;
+    margin-right: 3%;
+	float: right;
+	border-radius: 20px;
+}
+.text1{
+    font-size: 18px;
+    color: black;
+}
+.text3{
+	font-size: 22px;
+	color: white;
+	margin-right: 4%;
+}
+.text2{
+    font-size: 18px;
+    color: red;
+}
+.button1{
+    background-color: green;
+    color: white;
+    font-size: 16px;
+    width: 5%;
+    height: 40px;
+    border-radius: 20px;
+    margin-right: 1%;
+	margin-top: 7px;
+}
+
+.he24{
+	height: 60px;
+	padding: 4px;
+}

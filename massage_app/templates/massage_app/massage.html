@@ -1,0 +1,150 @@
+{#{% extends 'base.html' %}#}
+{% load static %}
+{#{% block content %}#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>صفحه چت</title>
+    <link rel="stylesheet" href="{% static 'css/massage.css' %}">
+    <script src="{% static 'js/massage.js' %}"></script>
+</head>
+<body>
+
+<div class="col col-md-10 col-lg-9 col-xl-8 mx-auto my-auto">
+{#<div class="box3">#}
+{#            <div class="box1">#}
+{#                <p class="text3">چت با ادمین اعلام بار</p>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+  <div class="card my-5 msgcard">
+
+    <div class="card-body">
+
+      <div class="container-fluid">
+
+        <div id="messages_container" class="chat-log">
+
+            {% for massage in massages %}
+          <div class="chat-log_item chat-log_item-own z-depth-0">
+            <div class="row justify-content-end mx-1 d-flex">
+              <div class="col-auto px-0">
+                <span class="chat-log_author">
+                  {{ profile.user.username }}
+                </span>
+              </div>
+              <div class="col-auto px-0">
+              </div>
+            </div>
+            <hr class="my-1 py-0 col-8" style="opacity: 0.5">
+            <div class="chat-log_message">
+              <p class="text1">{{ massage.text }}</p>
+            </div>
+            <hr class="my-1 py-0 col-8" style="opacity: 0.5">
+            <div class="row chat-log_time m-0 p-0 justify-content-end">
+              {{ massage.created|date:"H:i" }}
+            </div>
+          </div>
+                       <div class="chat-log_item chat-log_item z-depth-0">
+            <div class="row justify-content-end mx-1 d-flex">
+              <div class="col-auto px-0">
+                <span class="chat-log_author">
+                  admin
+                </span>
+              </div>
+              <div class="col-auto px-0">
+              </div>
+            </div>
+            <hr class="my-1 py-0 col-8" style="opacity: 0.5">
+            <div class="chat-log_message">
+              <p class="text1">{% if massage.reply %}{{ massage.reply }}{% endif %}
+              {% if not massage.reply %}
+                  <p class="text2">پاسخی داده نشده است</p>
+                  {% endif %}
+              </p>
+            </div>
+            <hr class="my-1 py-0 col-8" style="opacity: 0.5">
+            <div class="row chat-log_time m-0 p-0 justify-content-end">
+                {{ massage.updated|date:"H:i" }}
+            </div>
+          </div>
+            {% endfor %}
+
+
+        </div>
+      </div>
+    </div>
+    <div class="card-footer border-0 bottom-rounded z-depth-0 he24" style="background-color: darkred">
+      <div class="row">
+        <div class="col col-md-10 col-lg-9 mx-auto">
+          <div class="row d-flex justify-content-center">
+              <form method="post">
+                  {% csrf_token %}
+            <div class="col-12 col-md-9 align-self-center my-0">
+              <div class="row d-flex align-self-center justify-content-center">
+                <div class="col-12 d-flex">
+                  <div class="form-group col-12 my-0 mx-0">
+{#                    <input rows="2" id="content" name="content" placeholder="پیامی بنویسید" class="input1">#}
+                      {{ form.text }}
+                      <button onClick="scrollDown()" class="button1">ارسال</button>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-3 d-flex align-self-center justify-content-center justify-content-md-end my-0">
+              <div class="md-form my-1">
+{#<button onClick="scrollDown()" type="button" class="button1">ارسال</button>#}
+
+              </div>
+            </div>
+                 </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+{#<div class="box1">#}
+{#    <div class="box2">#}
+{#        {% for massage in massages %}#}
+{#            <div class="box5">#}
+{#                <p class="text1">{{ massage.text }}</p>#}
+{#            </div>#}
+{#        {% endfor %}#}
+{#    </div>#}
+{#    <form method="post" class="box3">#}
+{#        {% csrf_token %}#}
+{#        {{ form.text }}#}
+{#        <button type="submit">ارسال</button>#}
+{#    </form>#}
+{#</div>#}
+
+
+{#<div class="box1">#}
+{#    <div class="box2">#}
+{##}
+{#    </div>#}
+{#    <div class="box3">#}
+{#        {% for massage in massages %}#}
+{#            <div class="box5">#}
+{#                <p class="text1">{{ massage.text }}</p>#}
+{#            </div>#}
+{#        {% endfor %}#}
+{#    </div>#}
+{#    <div class="box4">#}
+{#        <form method="post">#}
+{#            {% csrf_token %}#}
+{#            {{ form.text }}#}
+{#            <button class="button1"><-</button>#}
+{#        </form>#}
+{#    </div>#}
+{##}
+{#</div>#}
+</body>
+</html>
+{#{% endblock %}#}

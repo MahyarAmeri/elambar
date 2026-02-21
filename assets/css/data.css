@@ -1,0 +1,61 @@
+body{
+    direction: rtl;
+}
+.box1{
+    width: 100%;
+
+}
+.box2{
+    width: 90%;
+    height: 410px;
+    margin-top: 3%;
+    margin-right: 5%;
+    background-color: azure;
+    border-radius: 30px;
+    box-shadow: 0.4px 0.4px 4px 0.1px black;
+}
+.box3{
+    width: 23%;
+    height: 80px;
+    margin-right: 1%;
+    margin-top: 2%;
+    float: right;
+}
+.box4{
+    width: 23%;
+    height: 80px;
+    margin-right: 1%;
+    margin-top: 2%;
+    float: right;
+}
+.text1{
+    font-size: 24px;
+    color: black;
+}
+.text2{
+    color: white;
+    font-size: 24px;
+    padding-top: 24px;
+}
+.a1{
+    width: 80%;
+    height: 100%;
+    margin: 0 auto;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    border-radius: 24px;
+    color: white;
+    background-color: red;
+}
+.a2{
+    width: 80%;
+    height: 100%;
+    margin: 0 auto;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    border-radius: 24px;
+    color: white;
+    background-color: green;
+}

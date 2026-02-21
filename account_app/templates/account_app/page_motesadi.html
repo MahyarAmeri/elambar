@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>متصدی</title>
+    <link rel="stylesheet" href="{% static 'css/page.css' %}">
+</head>
+<body>
+    <div class="box5">
+    <div class="box1">
+        <p class="text1">نام: {{ profile.user.first_name }}</p>
+        <p class="text1">نام خانوادگی: {{ profile.user.last_name }}</p>
+        <p class="text1">شماره تماس: {{ profile.phone }}</p>
+        <br>
+        <br>
+        <br>
+        <br>
+        <a class="a2" href="{% url 'account_app:elam_bar' %}">
+            <p class="text2">اعلام بار جدید</p>
+        </a>
+        <a class="a1" href="{% url 'account_app:edit_password' %}">
+            <p class="text2">تغییر رمز عبور</p>
+        </a>
+        <a class="a11" href="{% url 'account_app:delete_account' %}">
+            <p class="text2">حذف حساب کاربری</p>
+        </a>
+
+    </div>
+    </div>
+    <div class="box3">
+    <h1>بار های اعلام شده توسط شما</h1>
+        {% if bars %}
+            {% for bar in bars %}
+                <br>
+        <div class="box4">
+            <p class="text3">شهر مبدا: {{ bar.mabda.name }}</p>
+            <p class="text3">شهر مقصد: {{ bar.maghsad.name }}</p>
+            <p class="text3">جنس بار: {{ bar.jens.name }}</p>
+            <p class="text3">وزن بار: {{ bar.vazn }} تن</p>
+            <p class="text3">ماشین های مورد نیاز: </p>
+            {% for car in bar.Mashine.all %}
+                <p class="text4">{{ car.name }}</p>
+            {% endfor %}
+            <p class="text5">کرایه بار: {{ bar.hazine }} تومان</p>
+        <p class="text6">متصدی: {{ bar.motesadi.user.first_name }} {{ bar.motesadi.user.last_name }}</p>
+        <a class="a5" href="{% url 'account_app:pishnahadi' pk=bar.id %}">رانندگان پیشنهادی</a>
+        <a class="a5" href="{% url 'account_app:bar_delete' pk=bar.id %}">حذف بار</a>
+{#        <a class="a3">#}
+{#            <p class="text6">ویرایش</p>#}
+{#        </a>#}
+        </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت نام متصدی</title>
+    <style>
+
+    </style>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="box1">
+        <div class="box2">
+            <img src="{% static 'img/userimage2.png' %}" class="img1">
+
+            <form method="post">
+                {% csrf_token %}
+                <h1 class="text1">صفحه ورود</h1>
+                <div class="box3">
+                    <div class="box8"><p class="text2">نام کاربری</p></div>
+
+                    {{ form.username }}
+                </div>
+                <div class="box8"></div>
+                <div class="box4">
+                    <div class="box8"><p class="text2">رمز ورود</p></div>
+                    {{ form.password }}
+                </div>
+                <div class="box8"></div>
+                <div class="box8"></div>
+                <div class="box5">
+                    <button type="submit" class="button1">ورود</button>
+                </div>
+            </form>
+            <a class="a1" href="{% url 'account_app:register_motesadi' %}">
+                <p class="text3">ثبت نام</p>
+            </a>
+            {% if eror %}
+                <p class="eror1">چنین کاربری یافت نشد!!</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}

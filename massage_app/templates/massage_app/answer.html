@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>بررسی گزارش ها</title>
+    <link rel="stylesheet" href="{% static 'css/answer.css' %}">
+</head>
+<body>
+<div class="box1">
+    <div class="box2">
+        <p class="text2">تعداد پیام های بررسی نشده: {{ count }}</p>
+    </div>
+    <div class="box3">
+        {% for massage in massages %}
+            <div class="box4">
+                <div class="box5">
+                    <p class="text4">فرسنده: {{ massage.profile.user.username }}</p>
+                </div>
+                <div class="box6">
+                    <p class="text3">پیام ارسال شده: {{ massage.text }}</p>
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                <div class="box7">
+
+                    <p class="text4">پاسخ شما: </p>
+                    {{ form.text }}
+                    <input type="hidden" name="massage_id" value="{{ massage.id }}">
+                    <button class="button1">ارسال</button>
+                </div>
+{#                <div class="box5">#}
+{#                   #}
+{#                </div>#}
+                    </form>
+{#                {% if report.reported.active %}#}
+{#                <div class="box12">#}
+{#                    <a class="a1" href="{% url 'amar_app:active_user' pk=report.reported.id %}">محروم کردن</a>#}
+{#                </div>#}
+{#                {% else %}#}
+{#                    <div class="box12">#}
+{#                    <a class="a2" href="{% url 'amar_app:active_user' pk=report.reported.id %}">بخشیدن</a>#}
+{#                </div>#}
+{#                {% endif %}#}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

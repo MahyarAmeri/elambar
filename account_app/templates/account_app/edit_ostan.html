@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>تغییر استان</title>
+    <link rel="stylesheet" href="{% static 'css/edit.css' %}">
+</head>
+<body>
+<div class="box1">
+    <div class="box2">
+        <p class="text1">نمایش استان شما برای متصدی ها</p>
+        <form method="post">
+            {% csrf_token %}
+        <p class="text1">استان فعلی شما: {{ profile.ostan }}</p>
+            <p class="text1">تعیین استان</p>
+            {{ form.ostan }}
+            <button class="button1">ثبت</button>
+        </form>
+        {% if sabt %}
+            <p class="text3">تغییر شما ثبت شد!</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

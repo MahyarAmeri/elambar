@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>آمار</title>
+        <link rel="stylesheet" href="{% static 'css/amar.css' %}">
+
+</head>
+<body>
+<div class="box1">
+    <div class="box2">
+        <a class="a1" href="{% url 'amar_app:amar_user' %}">
+            <h3 class="text1">اطلاعات کاربران</h3>
+        </a>
+    </div>
+    <div class="box3">
+        <a class="a1" href="{% url 'amar_app:amar_bar' %}">
+            <h3 class="text1">اطلاعات بار ها</h3>
+        </a>
+    </div>
+    <div class="box2">
+        <a class="a1" href="{% url 'massage_app:answer' %}">
+            <h3 class="text1">پیام ها</h3>
+        </a>
+    </div>
+    <div class="box3">
+        <a class="a1" href="{% url 'account_app:report_chek' %}">
+            <h3 class="text1">گزارش ها</h3>
+        </a>
+    </div>
+
+
+</div>
+
+</body>
+</html>
+{% endblock %}

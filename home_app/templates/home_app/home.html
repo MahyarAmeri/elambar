@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>خانه</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+<div class="box3">
+    <div class="box4">
+        <h2 class="text2">اعلام بار</h2>
+        <p class="text3">سامانه حمل و نقل هوشمند ماشین های سنگین</p>
+    </div>
+    <div class="box1">
+        <a class="a1" href="{% url 'account_app:login_motesadi' %}">
+        <h3 class="text1">ورود متصدیان</h3>
+        </a>
+    </div>
+
+    <div class="box2">
+        <a class="a1" href="{% url 'account_app:login_ranande' %}">
+        <h3 class="text1">ورود رانندگان</h3>
+        </a>
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

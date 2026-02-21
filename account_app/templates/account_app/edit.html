@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>تغییر رمز عبور</title>
+    <link rel="stylesheet" href="{% static 'css/edit.css' %}">
+</head>
+<body>
+<div class="box1">
+    <div class="box2">
+        <p class="text1">تغییر رمز عبور(حداقل 8 کاراکتر)</p>
+        <form method="post">
+            {% csrf_token %}
+        {{ form.password }}
+            <p class="text1">تکرار رمز عبور جدید</p>
+            {{ form.password2 }}
+            <button class="button1">ثبت</button>
+        </form>
+        {% if len_eror %}
+            <p class="text2">باید بین 8 تا 10 کاراکتر باشد!</p>
+        {% endif %}
+        {% if eror %}
+            <p class="text2">رمز عبور یکسان نیست!</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>رانندگان پیشنهادی</title>
+    <link rel="stylesheet" href="{% static 'css/pishnahadi.css' %}">
+</head>
+<body>
+<div class="box1">
+    <div class="box2">
+        <h2 class="text1">
+            رانندگان پیشنهادی
+        </h2>
+    </div>
+    <div class="box3">
+        {% for i in ranande %}
+        <div class="box4">
+            <div class="box5">
+                <p class="text2">نام: {{ i.user.first_name }} {{ i.user.last_name }}</p>
+            </div>
+            <div class="box5">
+                <p class="text2">شماره تماس: {{ i.phone }}</p>
+            </div>
+            <div class="box5">
+                <p class="text2">ماشین: {{ i.mashine }}</p>
+            </div>
+            <div class="box5">
+                <a class="a1" href="{% url 'account_app:report' pk=i.id %}">گزارش راننده</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}
